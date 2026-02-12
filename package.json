@@ -1,0 +1,10 @@
+{
+  "name": "feishu-mcp-skill",
+  "version": "1.0.0",
+  "description": "OpenClaw skill to interact with Feishu/Lark via MCP (Model Context Protocol)",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "eventsource": "^2.0.2"
+  }
+}

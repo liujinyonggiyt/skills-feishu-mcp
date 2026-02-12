@@ -1,0 +1,35 @@
+{
+  "name": "feishu-mcp",
+  "version": "1.0.0",
+  "description": "Connect to Feishu MCP Service to read docs and manage content.",
+  "tools": [
+    {
+      "name": "feishu_mcp",
+      "description": "Call Feishu MCP tools (list/call). Requires MCP URL.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Feishu MCP SSE URL. Optional if configured via FEISHU_MCP_URL env var."
+          },
+          "action": {
+            "type": "string",
+            "enum": ["list", "call"],
+            "description": "Action to perform: list tools or call a tool."
+          },
+          "toolName": {
+            "type": "string",
+            "description": "Name of the tool to call (required for 'call' action)."
+          },
+          "toolParams": {
+            "type": "object",
+            "description": "Parameters for the tool call (JSON object)."
+          }
+        },
+        "required": ["action"]
+      },
+      "script": "node skills/feishu-mcp/index.js '${JSON.stringify(input)}'"
+    }
+  ]
+}
